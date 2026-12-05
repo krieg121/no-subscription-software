@@ -1,23 +1,35 @@
 # Money Manager Windows update staging
 
-This handoff covers the 0.9.7 updater baseline and the 0.9.8 test patch on `staging.softwaretokeep.com`. Follow the approval, backup, and rollback process in [DEPLOYMENT.md](DEPLOYMENT.md). The release owner supplies the signed installers, generated feed, signed inventory, and independently approved publisher fingerprint. Production website deployment is outside this staging exercise.
+Use this runbook for the signed Windows x64 update test on DreamHost staging. Follow the review, authorization, backup, and rollback process in [DEPLOYMENT.md](DEPLOYMENT.md). Select the reviewed website commit and the final signed release inventory before deploying.
+
+The 0.9.7 → 0.9.8 VM qualification used the QA channel, a disposable trust root, and a loopback feed. The staging test requires installers built for the staging channel with a matching embedded root and signed target policy. Obtain the final Authenticode-signed and timestamped installers, signed TUF repository, release inventory, and independently approved signer identities from the release owner. The qualified QA hashes are evidence for the loopback test. Derive staging hashes and target names from the final signed staging bytes.
 
 ## Staging access
 
-An anonymous HTTPS request to both the staging homepage and the update manifest URL returned HTTP 401 on December 5, 2026. The Money Manager client expects direct HTTPS responses without authentication challenges or redirects. Before deployment, verify how authentication is applied on the staging host and review an exception limited to the exact files below. Keep the staging homepage and other protected content behind the existing authentication. If the host cannot make such a narrow exception, stop and review the hosting configuration before uploading.
+The configured base URL is `https://staging.softwaretokeep.com/downloads/money-manager/windows-x64/tuf/`. The matching directory below the staging document root is `downloads/money-manager/windows-x64/tuf/`.
 
-| File | Staging URL |
+On December 5, 2026, anonymous HTTPS requests to the staging homepage and the TUF timestamp URL both returned HTTP 401. Review a scoped access exception for the two public TUF directories, `metadata/` and `targets/`, on the **staging** virtual host. Keep the homepage and all other protected content behind the existing login. Allow direct anonymous HTTPS GETs for release files and return a genuine anonymous 404 for the next unpublished root. Disable directory listing and keep the update directory clear of private files. Check that the site does not redirect, challenge, or rewrite these requests.
+
+Append the paths below to the base URL. These are the paths from the qualified repository. Use the signed staging inventory for the final versions and installer name.
+
+| Relative path | Expected behavior |
 | --- | --- |
-| Signed baseline | https://staging.softwaretokeep.com/downloads/money-manager/windows-x64/MoneyManager-0.9.7-win-x64.exe |
-| Signed patch | https://staging.softwaretokeep.com/downloads/money-manager/windows-x64/MoneyManager-0.9.8-win-x64.exe |
-| Generated update offer | https://staging.softwaretokeep.com/downloads/money-manager/windows-x64/latest.json |
+| `metadata/1.root.json` | HTTP 200. Public copy of the bootstrap root. The installed baseline starts from its embedded root and requests the next version. |
+| `metadata/2.root.json` | HTTP 200 when published. Retain every numbered root for clients catching up across rotations. |
+| `metadata/3.root.json` | HTTP 404 while root 3 is unpublished. Test the equivalent probe for the first unpublished root in the staging repository. |
+| `metadata/timestamp.json` | HTTP 200 after activation. Revalidate this mutable file or use a short cache lifetime. |
+| `metadata/1.snapshot.json` | HTTP 200 for the version selected by the signed timestamp. |
+| `metadata/1.targets.json` | HTTP 200 for the version selected by the signed snapshot. |
+| `targets/<lowercase-sha256>.MoneyManager-0.9.8-win-x64.exe` | HTTP 200. Keep the exact case and hash prefix for the final signed patch. |
 
-## Publish and verify
+In the qualified QA repository the last path was `targets/e1376889b257272fd3b5880845b9ad534b4be2d5382240f20199f0acf1f4d090.MoneyManager-0.9.8-win-x64.exe`. The baseline installer is a separate fresh-install artifact. Its staging delivery location must come from the release inventory.
 
-1. Confirm the release owner authorized staging and supplied both production-signed, timestamped EXEs, `signed-files.json`, and the generated `latest.json`. Keep the inventory and any backup outside the document root. Capture the previous feed and access configuration for rollback.
-2. Upload the two versioned EXEs first. Serve them as `application/octet-stream`. Keep the bytes at those URLs immutable.
-3. From Windows, make fresh HTTPS requests to the exact EXE URLs without credentials or redirect following. Require HTTP 200. Check the downloaded sizes and SHA-256 digests against `signed-files.json`. Run `signtool verify /pa /all /tw /v` on each downloaded installer and compare its leaf certificate SHA-256 with the independently approved publisher fingerprint.
-4. Verify the generated feed contains exactly the expected case-sensitive fields `format`, `version`, `notes`, `installer`, `sha256`, and `bytes`. Confirm format 1, version 0.9.8, basename `MoneyManager-0.9.8-win-x64.exe`, and the size and digest of the signed patch. Publish the feed by atomic replacement after the installer checks pass. Serve it as UTF-8 JSON with cache revalidation.
-5. Fetch `latest.json` without credentials or redirect following. Require HTTP 200 and compare the response bytes with the generated file. Confirm the homepage still challenges an anonymous request and directory listing exposes no release files. Send the staged URLs and signed inventory to the VM session for the in-app update with a fictional ledger.
+## Verify and publish
 
-If a deployment check fails after the feed was published, restore the previous offer and access configuration, or withdraw the new offer when there was no prior feed. Follow the recorded rollback plan for any newly introduced files.
+1. Prepare the signed release outside the document root. Verify both installers with Windows Authenticode, including the trusted timestamp and the SHA-256 of the DER-encoded signer certificate. Verify the TUF chain from the exact root embedded in the staging baseline. Where the root rotates, verify each successor against both the old and new root thresholds. Confirm the expected product, staging channel, version, metadata expiry, target size and digest, and authorized Authenticode signer.
+2. Inventory and back up the existing staging files and scoped access configuration. Upload the final installer target first, then numbered root files in ascending order, then versioned targets metadata and versioned snapshot metadata. Stage uploads under temporary names and place them with same-filesystem renames. Retain previous numbered roots, versioned metadata, and hash-prefixed targets. Preserve their bytes at their published URLs.
+3. Fetch each dependency over HTTPS without credentials or redirect following. Require HTTP 200 for published files and HTTP 404 for the first unpublished root. Compare the downloaded lengths and SHA-256 digests with the verified staging inventory. Confirm that directory listing is unavailable and that the staging homepage still challenges an anonymous request.
+4. **Publish `metadata/timestamp.json` last** by atomic replacement. Fetch it anonymously, compare its bytes, and run a read-only TUF refresh from the intended client's embedded root. Verify that the live chain advertises the exact signed installer. Hand the staging baseline, URLs, and verified inventory to VM Codex for the in-app update with a fictional ledger.
+5. Record the release inventory, timestamp version and expiry, HTTP verification, backup location, and VM result. Refresh signed metadata before expiry. Keep signing keys, receipts, backups, and databases outside the public tree.
+
+If verification fails before timestamp publication, keep the existing timestamp in place. If a bad timestamp was published, withdraw it to stop new offers or publish corrected, freshly signed metadata with advancing versions. Clients that already accepted a newer timestamp can reject an older timestamp as a rollback. Keep immutable dependencies in place while recovering.
