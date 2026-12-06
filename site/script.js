@@ -6,4 +6,4 @@ menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')
 nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus();}});
 const disclosure=document.querySelector('.detail-toggle');
-disclosure.addEventListener('click',()=>{const open=disclosure.getAttribute('aria-expanded')!=='true';disclosure.setAttribute('aria-expanded',String(open));document.getElementById(disclosure.getAttribute('aria-controls')).hidden=!open;});
+disclosure?.addEventListener('click',()=>{const open=disclosure.getAttribute('aria-expanded')!=='true';disclosure.setAttribute('aria-expanded',String(open));document.getElementById(disclosure.getAttribute('aria-controls')).hidden=!open;});
