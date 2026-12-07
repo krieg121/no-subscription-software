@@ -25,6 +25,8 @@ Create a branch for changes, review the diff, run validation and review the page
 
 Deployments follow [DEPLOYMENT.md](DEPLOYMENT.md): selected Git commit, staging and checksum verification, full backup, publish, verify and retain rollback records. Only `site/` contents go into the public web directory. Do not upload the repository, deployment docs, `.git`, credentials or backups.
 
+To publish a review copy at `staging.softwaretokeep.com`, follow the [DreamHost staging website runbook](STAGING-WEBSITE.md).
+
 The GitHub repository is the source of truth for DreamHost releases. The separate ChatGPT private preview is a design review environment; changes there must be reconciled into this repository before a release.
 
 Money Manager has no published price or release date and no checkout/download flow. This repository contains no application binaries or customer data.

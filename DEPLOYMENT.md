@@ -1,5 +1,7 @@
 # DreamHost deployment from Git
 
+This runbook targets `softwaretokeep.com`. For the staging virtual host, follow [STAGING-WEBSITE.md](STAGING-WEBSITE.md).
+
 ## Verified setup
 
 - Repository: https://github.com/krieg121/no-subscription-software
