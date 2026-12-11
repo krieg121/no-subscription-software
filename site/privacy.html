@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money Manager Privacy Statement | Software to Keep</title>
+<meta name="description" content="How Money Manager for Windows handles your ledger, bank and Gmail connections, activation, updates, and optional bug reports.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.privacy {max-width: 46rem; margin: auto; padding: 3rem 1.25rem 4rem}
+.privacy h1 {color: var(--ink); font: 400 clamp(2.6rem, 7vw, 4rem)/1.08 var(--serif); letter-spacing: -.025em; margin: 1.25rem 0}
+.privacy h2 {font: 400 1.9rem/1.2 var(--serif); letter-spacing: normal; margin: 2.25rem 0 .6rem}
+.privacy p {font-size: 1.08rem; line-height: 1.65; margin: .65rem 0}
+.privacy a {text-decoration: underline}
+</style>
+</head>
+<body>
+<main class="privacy">
+<a href="index.html">Software to Keep</a>
+<h1>Money Manager Privacy Statement</h1>
+<p>Last updated <time datetime="2026-12-11">December 11, 2026</time></p>
+<p>Money Manager for Windows keeps your financial ledger on your PC. This statement explains when the app contacts another service, what that service receives, and which connections you control.</p>
+<h2>Your ledger and backups</h2>
+<p>Money Manager saves your accounts, balances, transactions and bills in the SQLite ledger file you choose. You can enter financial information manually. Creating a backup or export makes a separate copy at the location you select. If you choose a shared or cloud-synced folder, that folder’s sharing and sync settings apply to the copy. Treat ledgers, backups and exports as sensitive financial files.</p>
+<h2>Bank connections through SimpleFIN</h2>
+<p>If you connect a bank, you authorize the connection through SimpleFIN Bridge. Money Manager exchanges the setup token for a private access URL and uses it to request account information, balances, transactions and available investment holdings from the Bridge. The app saves imported data in your ledger. Windows protects the access URL for your user account separately from the ledger and its backups.</p>
+<p>You can disconnect in Money Manager to remove the saved access credential and revoke access through SimpleFIN Bridge. Transactions already imported remain in your ledger.</p>
+<h2>Bill import from Gmail</h2>
+<p>If you connect Gmail, you sign in with Google and grant read-only access to your mailbox. That permission covers the mailbox. Money Manager limits its bill scan to the label you select. To identify bills, the app retrieves messages from Google and processes their contents, including supported bill attachments, on your PC. You can review the proposed bill before saving it to your ledger.</p>
+<p>Windows protects the Google authorization tokens separately from the ledger. You can disconnect Gmail in Money Manager or revoke its access in your Google account. Disconnecting leaves previously saved bills in the ledger.</p>
+<h2>One-PC activation</h2>
+<p>When you activate or renew a license, the app contacts the Software to Keep licensing service. The request includes the license key, a device identifier derived by hashing a Windows hardware identifier, and credentials used to verify the activation. The app also makes background renewal requests. The service keeps a license record with the purchase email and activation state to enforce the one-PC license and handle recovery. Recovery links go to the purchase email. Your ledger stays on your PC during these checks.</p>
+<h2>Update checks and downloads</h2>
+<p>When the app checks for updates, it requests signed release information from the update server. If you choose to download an available update, it requests the installer. The protected friends beta feed uses a separate access credential derived from the activation. These requests do not include ledger contents. As with other web requests, the server receives the connecting IP address.</p>
+<h2>Optional bug reports</h2>
+<p>You can preview a report before sending it. It includes what you type about the problem, any steps you enter to reproduce it, a report ID, the app version and build identifier, and your Windows version. Keep account details, personal correspondence, passwords and license keys out of the text you enter.</p>
+<p>If you include diagnostics, the report can also contain selected actions and error codes from the current or a previous interrupted session, timestamps, occurrence counts, and matching Money Manager failure details from the Windows Application event log. The reporter does not automatically attach your ledger, Gmail messages, or a full Windows event log.</p>
+<p>The beta sends the report over HTTPS to the Software to Keep support service, which forwards it by email to support. The service records the report ID, a digest of the report and its delivery status to handle retries. It also uses a time-based, keyed digest of the connecting IP address to limit repeated submissions.</p>
+<h2>Privacy questions</h2>
+<p>For questions about information associated with your activation or a support report, including retention or deletion, email <a href="mailto:support@softwaretokeep.com">support@softwaretokeep.com</a>. If you are asking about a bug report, include its report ID. You do not need to send a ledger or license key.</p>
+</main>
+</body>
+</html>
