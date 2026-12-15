@@ -1,5 +1,5 @@
 (() => {
-  const measurementId = '';
+  const measurementId = 'G-2Y99SENQLD';
   const pages = {
     '/': '/',
     '/index.html': '/',
