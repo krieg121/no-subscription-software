@@ -1,0 +1,45 @@
+/* Approved homepage refinements, scoped to the informational public page. */
+body.home { background: var(--folio-paper); }
+.home .masthead-shell .masthead { min-height: 72px; padding-block: 14px; }
+.home .masthead-shell .wordmark { font-size: 1.65rem; }
+.home .folio-hero { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 36px; padding-block: clamp(30px, 4.5vw, 74px); }
+.home .folio-copy h1 { font-size: clamp(2.6rem, 4.35vw, 4.75rem); line-height: 1.08; letter-spacing: -.04em; }
+.home .folio-copy h1 span { white-space: nowrap; }
+.home-price-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 20px; }
+.home-price-line .home-price { margin: 0; }
+.home-price small { display: block; font: 1rem/1.5 var(--sans); color: var(--folio-navy); }
+.home-product-art { position: relative; min-width: 0; padding-bottom: 30px; }
+.home .folio-plate { background: #e6eee2; color: var(--folio-navy); border-color: #a9bbae; box-shadow: 0 9px 24px #102e3c12; }
+.home .folio-plate-screen { width: 96%; margin-bottom: 16px; box-shadow: 0 4px 12px #102e3c18; }
+.home-money-accent { position: absolute; width: 115px; height: auto; right: -14px; bottom: -3px; pointer-events: none; }
+.home .folio-plate figcaption { padding-bottom: 24px; }
+.home .folio-plate-link::after { display: none; }
+.home .menu { display: flex; align-items: center; gap: 28px; list-style: none; margin: 0; padding: 0; }
+.home .menu a { display: inline-block; position: relative; }
+.home .menu a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 3px; height: 2px; background: var(--folio-green); transform: scaleX(0); transform-origin: left; transition: transform 180ms ease; }
+.home .menu a:hover::after, .home .menu a:focus-visible::after, .home .menu a[aria-current]::after { transform: scaleX(1); }
+.home .menu a:hover { color: var(--folio-green); }
+.home .folio-button { transition: background-color 180ms ease; }
+.home .folio-feature-list > div { border-top: 1px solid var(--folio-rule); padding-block: 16px; }
+.home .folio-feature-list h3 { margin: 0; font-size: 1.15rem; }
+.home .folio-feature-list p { margin: 6px 0 0; }
+.roadmap-copy { max-width: 70ch; }
+.home .home-pricing h2 { font-size: clamp(2.1rem, 3.5vw, 3.6rem); }
+.screenshot-dialog { width: min(96vw, 1600px); max-height: 95vh; border: 1px solid #a9bbae; border-radius: 6px; padding: 16px; background: var(--folio-paper); color: var(--folio-navy); }
+.screenshot-dialog::backdrop { background: #071c28cc; }
+.screenshot-dialog img { display: block; width: 100%; height: auto; }
+.screenshot-dialog header { display: flex; gap: 16px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.screenshot-dialog button { padding: 8px 16px; border: 1px solid var(--folio-green); background: white; border-radius: 3px; cursor: pointer; }
+@media (max-width: 800px) { .home .folio-hero { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .home .menu { align-items: stretch; flex-direction: column; gap: 4px; }
+  .home #navigation { width: 100%; }
+  .home footer nav.home-footer-links { display: flex; }
+  .home .home-pricing-inner { gap: 24px; }
+}
+@media (max-width: 600px) {
+  .home .folio-hero .folio-copy h1 { font-size: clamp(1.9rem, 7.8vw, 2.9rem); }
+  .home .folio-plate figcaption { padding-bottom: 30px; }
+  .home-money-accent { right: 0; width: 90px; }
+}
+@media (prefers-reduced-motion: reduce) { .home .menu a::after, .home .folio-button { transition: none; } }
