@@ -19,10 +19,29 @@
 .privacy p {font-size: 1.08rem; line-height: 1.65; margin: .65rem 0}
 .privacy a {text-decoration: underline}
 </style>
+  <link rel="stylesheet" href="assets/css/folio.css">
+  <link rel="stylesheet" href="assets/css/homepage-review.css">
+  <link rel="stylesheet" href="assets/css/production-polish.css?v=61ce7039adbf">
+  <link rel="stylesheet" href="assets/css/company.css">
 </head>
-<body>
-<main class="privacy">
-<a href="index.html">Software to Keep</a>
+<body class="home homepage-review company" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead-shell">
+	<div class="wrap masthead">
+		<a class="wordmark" href="index.html" aria-label="Software to Keep home"><img class="brand-icon" src="assets/images/infinity.webp" width="240" height="120" alt="">Software to Keep<span aria-hidden="true">.</span></a>
+		<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">+</span></button>
+		<nav id="navigation" aria-label="Main navigation">
+				<ul class="menu">
+      <li><a href="index.html#products">Products</a></li>
+      <li><a href="index.html#philosophy">Our philosophy</a></li>
+      <li><a href="index.html#about">About us</a></li>
+      <li><a href="money-manager/index.html#questions">Support</a></li>
+    </ul>
+			</nav>
+	</div>
+</header>
+
+<main id="main" class="privacy" tabindex="-1">
 <h1>Money Manager Privacy Statement</h1>
 <p>Last updated <time datetime="2026-12-15">December 15, 2026</time></p>
 <p>Money Manager for Windows keeps your financial ledger on your PC. This statement explains when the app contacts another service, what that service receives, and which connections you control.</p>
@@ -51,5 +70,23 @@
 <button type="button" id="analytics-choice" hidden>Allow Google Analytics</button>
 </section>
 </main>
+<footer>
+	<div class="wrap footer-main">
+		<a class="wordmark" href="index.html">Software to Keep<span aria-hidden="true">.</span></a>
+		<p>Software to keep. Not rent.</p>
+		<nav class="home-footer-links" aria-label="Footer">
+      <a href="money-manager/index.html">Money Manager</a>
+      <a href="money-manager/index.html#questions">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="footer-top" href="#top">Back to top</a>
+    </nav>
+	</div>
+	<div class="wrap footer-bottom">
+		<span>&copy; 2026 software to keep, llc</span>
+		<span>Money Manager is in development.</span>
+	</div>
+</footer>
+<script src="assets/js/navigation.js"></script>
+
 </body>
 </html>
