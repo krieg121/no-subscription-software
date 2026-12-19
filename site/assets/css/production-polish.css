@@ -43,3 +43,114 @@ body.home { background: var(--folio-paper); }
   .home-money-accent { right: 0; width: 90px; }
 }
 @media (prefers-reduced-motion: reduce) { .home .menu a::after, .home .folio-button { transition: none; } }
+
+/* Lower homepage: concise, practical product information. */
+.home .home-lower {
+  padding-block: clamp(30px, 3.2vw, 48px);
+}
+.home .home-lower h2,
+.home .home-pricing h2 {
+  font: 700 clamp(1.65rem, 2.5vw, 2.3rem)/1.2 var(--sans);
+  letter-spacing: -.025em;
+}
+.home .home-lower h3 {
+  margin: 0;
+  font: 700 1.19rem/1.35 var(--sans);
+}
+.home .home-lower p {
+  margin: 4px 0 0;
+  line-height: 1.5;
+}
+.home .home-features-grid,
+.home .home-roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(24px, 4vw, 56px);
+  margin-top: 18px;
+}
+.home .home-feature {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  padding-block: 20px;
+}
+.home .home-feature:nth-child(n+3) {
+  border-top: 1px solid var(--folio-rule);
+}
+.home-feature-icon {
+  display: block;
+  position: relative;
+  width: 42px;
+  height: 42px;
+  margin: auto;
+  color: var(--folio-green);
+}
+.icon-wallet::before {
+  content: "";
+  position: absolute;
+  inset: 10px 2px 5px;
+  border: 2.5px solid currentColor;
+  border-radius: 5px;
+}
+.icon-wallet::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 19px;
+  width: 14px;
+  height: 9px;
+  border: 2.5px solid currentColor;
+  border-radius: 4px;
+  background: #e6eee2;
+}
+.icon-calendar::before {
+  content: "";
+  position: absolute;
+  inset: 6px 2px 2px;
+  border: 2.5px solid currentColor;
+  border-radius: 5px;
+  background: radial-gradient(circle, currentColor 1.3px, transparent 1.6px) 4px 15px / 9px 8px;
+}
+.icon-calendar::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 4px;
+  right: 4px;
+  border-top: 2.5px solid currentColor;
+}
+.icon-chart { display: flex; gap: 4px; align-items: end; padding: 4px; border-bottom: 2px solid currentColor; }
+.icon-chart i { display: block; flex: 1; border: 2px solid currentColor; border-radius: 2px 2px 0 0; }
+.icon-chart i:nth-child(1) { height: 40%; }
+.icon-chart i:nth-child(2) { height: 70%; }
+.icon-chart i:nth-child(3) { height: 100%; }
+.icon-backup i { display: block; height: 15px; margin-top: -2px; border: 2.5px solid currentColor; border-radius: 50%; }
+.icon-backup i:first-child { margin-top: 2px; }
+.home-roadmap-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.home-planned { border: 1px solid var(--folio-green); border-radius: 6px; padding: 3px 12px; color: var(--folio-green); font-size: .9rem; font-weight: 700; }
+.home .home-roadmap-grid { margin-top: 24px; }
+.home .home-roadmap-grid > :last-child { border-inline-start: 1px solid var(--folio-rule); padding-inline-start: 30px; }
+.home .home-roadmap-note { margin-top: 20px; font-size: .94rem; }
+.home .home-ownership { padding-block: 26px; background: var(--folio-navy); color: white; }
+.home .home-ownership-inner { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: 24px; }
+.home .home-ownership-inner > div { border-inline-start: 1px solid #ffffff55; padding-inline-start: 26px; }
+.home .home-ownership p + p { margin-top: 8px; font-size: .95rem; color: #e2e9e9; }
+.home .home-questions { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 30px; align-items: start; }
+.home .home-questions-intro p { margin-top: 14px; }
+.home .home-faq { border-top: 0; border-inline-start: 1px solid var(--folio-rule); padding-inline-start: clamp(18px, 3vw, 38px); }
+.home .home-faq h2 { margin-bottom: 10px; }
+.home .home-faq summary { display: flex; gap: 12px; align-items: center; justify-content: space-between; list-style: none; cursor: pointer; padding-block: 13px; }
+.home .home-faq summary::-webkit-details-marker { display: none; }
+.home .home-faq summary::after { content: ""; flex: 0 0 10px; height: 10px; margin-inline-end: 5px; border-right: 2px solid var(--folio-green); border-bottom: 2px solid var(--folio-green); transform: rotate(45deg); }
+.home .home-faq details[open] summary::after { transform: rotate(225deg); }
+.home .home-faq details p { margin: 0; padding: 0 22px 14px 6px; }
+.home footer .wordmark { font-family: var(--sans); font-weight: 700; letter-spacing: -.025em; font-size: 1.3rem; }
+@media (max-width: 760px) {
+  .home .home-features-grid, .home .home-roadmap-grid, .home .home-ownership-inner, .home .home-questions { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .home .home-feature { grid-template-columns: 48px minmax(0, 1fr); padding-block: 14px; gap: 14px; }
+  .home .home-feature + .home-feature { border-top: 1px solid var(--folio-rule); }
+  .home .home-roadmap-grid > :last-child, .home .home-ownership-inner > div, .home .home-faq { border-inline-start: 0; padding-inline-start: 0; }
+  .home .home-roadmap-grid > :last-child { border-top: 1px solid var(--folio-rule); padding-top: 18px; }
+  .home .home-faq { border-top: 1px solid var(--folio-rule); padding-top: 24px; }
+}
