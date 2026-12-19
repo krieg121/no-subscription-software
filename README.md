@@ -23,7 +23,7 @@ Open http://localhost:8080. Stop the preview with Ctrl+C.
 
 Create a branch for changes, review the diff, run validation and review the page at desktop and mobile widths. Commit and push, then select a reviewed commit for release. GitHub Actions checks the static files; it does not publish to DreamHost.
 
-Deployments follow [DEPLOYMENT.md](DEPLOYMENT.md): selected Git commit, staging and checksum verification, full backup, publish, verify and retain rollback records. Only `site/` contents go into the public web directory. Do not upload the repository, deployment docs, `.git`, credentials or backups.
+Production releases use `python scripts/stage_assets.py <FULL_COMMIT_SHA> --production` for automatic CSS and JavaScript cache busting. Verify the versioned assets before publishing HTML. Deployments follow [DEPLOYMENT.md](DEPLOYMENT.md): selected Git commit, staging and checksum verification, full backup, publish, verify and retain rollback records. Only `site/` contents go into the public web directory. Do not upload the repository, deployment docs, `.git`, credentials or backups.
 
 The GitHub repository is the source of truth for DreamHost releases. The separate ChatGPT private preview is a design review environment; changes there must be reconciled into this repository before a release.
 
