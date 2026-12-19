@@ -28,3 +28,5 @@ Deployments follow [DEPLOYMENT.md](DEPLOYMENT.md): selected Git commit, staging 
 The GitHub repository is the source of truth for DreamHost releases. The separate ChatGPT private preview is a design review environment; changes there must be reconciled into this repository before a release.
 
 Money Manager has no published price or release date and no checkout/download flow. This repository contains no application binaries or customer data.
+
+For DreamHost staging follow [STAGING-WEBSITE.md](STAGING-WEBSITE.md). Package with `python scripts/stage_assets.py <FULL_COMMIT_SHA>` and require `--verify-assets` before publishing HTML. Direct copies from site/ omit cache busting.
