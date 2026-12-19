@@ -21,10 +21,27 @@ body.homepage-review .masthead-shell {background:#f2f9fb}
 .showcase small {display:block;margin-top:10px;color:#425e64}
 .app-preview {display:block;padding:clamp(10px,1.6vw,24px);border-radius:12px;background:#d8e8df;border:1px solid #b9d1c5}
 .app-preview img {box-shadow:0 10px 20px #082b2826;border-radius:4px}
-.principles {background:#e6efe8}
-.story {padding-block:60px;align-items:start;grid-template-columns:35% 60%}
-.company main .story p {max-width:60ch;margin:0}
-.story a {display:inline-block;margin-top:16px;color:#09624e;font-weight:700}
+.principles {background:#e6efe8;padding-block:clamp(44px,5vw,76px)}
+.company main #principles-title {text-align:center;color:#09624e;font-size:1.05rem;letter-spacing:0}
+.company main .belief {
+  font:400 clamp(2rem,3.5vw,3.3rem)/1.12 var(--serif);
+  letter-spacing:-.03em;text-align:center;text-wrap:balance;
+  max-width:33ch;margin:14px auto clamp(32px,4vw,56px);
+}
+.terms {display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:3%}
+.terms > div + div {border-left:1px solid #afc7ba;padding-left:clamp(22px,3vw,44px)}
+.company main .terms h3 {font:700 1.3rem/1.25 var(--sans);letter-spacing:-.02em;margin:0 0 10px}
+.company main .terms p,.company main .story p {font:400 1.08rem/1.55 var(--sans);color:#2c4850;margin:0;text-wrap:pretty}
+.story {padding-block:clamp(44px,6vw,86px);grid-template-columns:58% 37%}
+.company main .story p {margin-top:14px;max-width:56ch}
+.story img {width:min(78%,320px);height:auto;justify-self:center;filter:drop-shadow(0 12px 10px #0a304121)}
+.story a {display:inline-block;margin-top:20px;color:#09624e;font-weight:700}
+@media(max-width:780px){
+  .terms {display:block}
+  .terms > div + div {border-left:0;border-top:1px solid #bfd1c6;padding:20px 0 0;margin-top:20px}
+  .company main .terms p {max-width:none}
+  .company main #principles-title,.company main .belief {text-align:left;margin-inline:0}
+}
 .product-page #hero-title {font-family:var(--sans);font-weight:700;font-size:clamp(2.2rem,4.1vw,4rem)}
 @media(max-width:850px){
   .intro-grid,.showcase,.story {grid-template-columns:1fr;gap:32px}
@@ -34,6 +51,7 @@ body.homepage-review .masthead-shell {background:#f2f9fb}
   .company main p {font-size:1.08rem;margin:18px auto 22px}
   .showcase,.story {padding-block:38px}
   .company main .showcase p {max-width:55ch;margin-inline:0}
-  .story {gap:14px}
+  .story {display:block}
+  .story img {display:none}
   .app-name {gap:8px}
 }
